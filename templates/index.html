@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Finance Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app {
+      width: 360px;
+      height: 90vh;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 15px;
+      overflow-y: auto;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 15px;
+      margin: 10px 0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff7eb3;
+      color: white;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    .reset {
+      background: red;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      background: white;
+      color: black;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .delete {
+      color: red;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .suggestion {
+      background: #fff3cd;
+      color: black;
+      padding: 8px;
+      border-radius: 10px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <h1>💰 Finance Tracker</h1>
+
+  <!-- Form -->
+  <div class="card">
+    <form method="POST">
+      <input type="text" name="category" placeholder="Category (Food, Travel)" required>
+      <input type="text" name="description" placeholder="Description (optional)">
+      <input type="number" name="amount" placeholder="Amount" required>
+
+      <select name="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <a href="/reset"><button class="reset">Reset All</button></a>
+  </div>
+
+  <!-- Balance -->
+  <div class="card">
+    <h2>Balance: ₹{{ balance }}</h2>
+    <p>Income: ₹{{ total_income }}</p>
+    <p>Expense: ₹{{ total_expense }}</p>
+    <p>Top Category: {{ top_category }}</p>
+  </div>
+
+  <!-- Suggestions -->
+  <div class="card">
+    <h3>Suggestions</h3>
+    {% for s in suggestions %}
+      <div class="suggestion">{{ s }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Transactions -->
+  <div class="card">
+    <h3>Transactions</h3>
+    <ul>
+      {% for t in transactions %}
+      <li>
+        <span>
+          {{ t[1] }} - ₹{{ t[3] }}
+          {% if t[2] %}<br><small>{{ t[2] }}</small>{% endif %}
+        </span>
+        <a href="/delete/{{ t[0] }}" class="delete">❌</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>
